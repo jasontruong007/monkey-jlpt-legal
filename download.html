@@ -479,13 +479,18 @@
               <span class="arrow" aria-hidden="true">›</span>
             </a>
 
-            <div class="store-button coming-soon" aria-disabled="true">
+            <a
+              id="ios-download"
+              class="store-button"
+              href="https://apps.apple.com/app/id6816922222"
+              rel="noopener"
+            >
               <span>
                 <small>For iPhone and iPad</small>
-                <strong>Coming soon on the App Store</strong>
+                <strong>Open the App Store</strong>
               </span>
-              <span aria-hidden="true">Soon</span>
-            </div>
+              <span class="arrow" aria-hidden="true">›</span>
+            </a>
           </div>
 
           <p id="availability" class="availability" aria-live="polite"></p>
@@ -583,6 +588,7 @@
     <script>
       (function () {
         var androidUrl = "https://play.google.com/store/apps/details?id=com.monkey.jlpt";
+        var iosUrl = "https://apps.apple.com/app/id6816922222";
         var userAgent = navigator.userAgent || navigator.vendor || "";
         var isAndroid = /android/i.test(userAgent);
         var isAppleMobile = /iPad|iPhone|iPod/.test(userAgent) ||
@@ -603,7 +609,15 @@
             }, 900);
           }
         } else if (isAppleMobile) {
-          availability.textContent = "The App Store release is coming soon.";
+          availability.textContent = shouldStay
+            ? "Monkey JLPT is available on the App Store."
+            : "Opening the App Store…";
+
+          if (!shouldStay) {
+            window.setTimeout(function () {
+              window.location.assign(iosUrl);
+            }, 900);
+          }
         } else {
           availability.textContent = "Choose a store to continue.";
         }
