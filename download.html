@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Download Monkey JLPT for Android. The iPhone and iPad release is coming soon."
+      content="Download Monkey JLPT for iPhone, iPad, and Android."
     />
     <meta name="theme-color" content="#075dd8" />
     <meta property="og:title" content="Download Monkey JLPT" />
@@ -132,66 +132,45 @@
       }
 
       .store-actions {
-        display: grid;
-        gap: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
         max-width: 390px;
       }
 
-      .store-button {
-        display: flex;
-        min-height: 64px;
+      .store-badge-link {
+        display: inline-flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 18px;
-        padding: 12px 17px;
-        border: 0;
-        border-radius: 14px;
-        color: #ffffff;
-        background: #101827;
-        box-shadow: 0 9px 24px rgba(16, 24, 39, 0.2);
-        font: inherit;
-        text-align: left;
-        text-decoration: none;
-        transition: transform 160ms ease, box-shadow 160ms ease;
+        justify-content: center;
+        border-radius: 10px;
+        line-height: 0;
+        transition: transform 160ms ease, filter 160ms ease;
       }
 
-      .store-button:hover,
-      .store-button:focus-visible {
-        outline: none;
+      .store-badge-link:hover,
+      .store-badge-link:focus-visible {
         transform: translateY(-2px);
-        box-shadow: 0 13px 30px rgba(16, 24, 39, 0.26);
+        filter: drop-shadow(0 9px 12px rgba(16, 24, 39, 0.2));
       }
 
-      .store-button small,
-      .store-button strong {
+      .store-badge-link:focus-visible {
+        outline: 3px solid rgba(7, 93, 216, 0.35);
+        outline-offset: 4px;
+      }
+
+      .store-badge {
         display: block;
+        width: auto;
       }
 
-      .store-button small {
-        opacity: 0.76;
-        font-size: 12px;
+      .store-badge.app-store {
+        height: 56px;
       }
 
-      .store-button strong {
-        margin-top: 2px;
-        font-size: 18px;
-      }
-
-      .store-button .arrow {
-        font-size: 25px;
-      }
-
-      .store-button.coming-soon {
-        cursor: default;
-        color: var(--text);
-        background: var(--blue-soft);
-        box-shadow: none;
-      }
-
-      .store-button.coming-soon:hover,
-      .store-button.coming-soon:focus-visible {
-        transform: none;
-        box-shadow: none;
+      .store-badge.google-play {
+        height: 82px;
+        margin: -11px -14px;
       }
 
       .availability {
@@ -440,7 +419,7 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .store-button {
+        .store-badge-link {
           transition: none;
         }
       }
@@ -467,29 +446,33 @@
 
           <div class="store-actions" aria-label="Download options">
             <a
-              id="android-download"
-              class="store-button"
-              href="https://play.google.com/store/apps/details?id=com.monkey.jlpt"
-              rel="noopener"
-            >
-              <span>
-                <small>Available for Android</small>
-                <strong>Open Google Play</strong>
-              </span>
-              <span class="arrow" aria-hidden="true">›</span>
-            </a>
-
-            <a
               id="ios-download"
-              class="store-button"
+              class="store-badge-link"
               href="https://apps.apple.com/app/id6816922222"
               rel="noopener"
             >
-              <span>
-                <small>For iPhone and iPad</small>
-                <strong>Open the App Store</strong>
-              </span>
-              <span class="arrow" aria-hidden="true">›</span>
+              <img
+                class="store-badge app-store"
+                src="assets/store-badges/app-store.svg"
+                alt="Download on the App Store"
+                width="168"
+                height="56"
+              />
+            </a>
+
+            <a
+              id="android-download"
+              class="store-badge-link"
+              href="https://play.google.com/store/apps/details?id=com.monkey.jlpt"
+              rel="noopener"
+            >
+              <img
+                class="store-badge google-play"
+                src="assets/store-badges/google-play.png"
+                alt="Get it on Google Play"
+                width="212"
+                height="82"
+              />
             </a>
           </div>
 
